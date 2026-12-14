@@ -10,7 +10,7 @@ def test_serialize_product():
     from inventory.serializers import serialize_product
 
     product = Product.objects.create(
-        sku='TEST001',
+        sku='TEST001_%s' % __import__('uuid').uuid4().hex[:8],
         name='Test Product',
         quantity=10,
         reorder_level=5
@@ -18,7 +18,7 @@ def test_serialize_product():
     result = serialize_product(product)
     expected = {
         'id': product.id,
-        'sku': 'TEST001',
+        'sku': product.sku,
         'name': 'Test Product',
         'quantity': 10
     }
